@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aura Threads - Enterprise Command Center">
+    <title>Aura Console | Prathomix OS</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-body">
+
+    <div id="loginScreen" class="auth-overlay">
+        <div class="auth-card bento-box">
+            <div class="auth-header">
+                <h2 class="playfair">AURA-THREAD</h2>
+                <p class="auth-subtitle">COMMAND CENTER v2.0</p>
+            </div>
+            <form id="authForm" class="auth-form" autocomplete="off">
+                <div class="input-group">
+                    <label for="authEmail">Authorized Signature</label>
+                    <input type="email" id="authEmail" class="glass-input" placeholder="prathamsinghujjain@gmail.com" required autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <label for="authPass">Security Passcode</label>
+                    <input type="password" id="authPass" class="glass-input" placeholder="••••••••" required autocomplete="new-password">
+                </div>
+                <button type="button" id="loginBtn" class="btn btn-full">Authenticate Access</button>
+            </form>
+            <div class="auth-footer">
+                <p>Protected by 256-bit AES Encryption</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="dashboard" class="app-layout" style="display: none;">
+        
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html" class="logo">Aura<span class="accent">.</span></a>
+                <span class="badge-pro">PRO</span>
+            </div>
+
+            <nav class="sidebar-menu">
+                <p class="menu-label">CORE</p>
+                <a href="#overview" class="menu-item active">📊 Overview</a>
+                <a href="#inventory" class="menu-item">📦 Inventory Hub</a>
+                <a href="#orders" class="menu-item">🚚 Active Orders</a>
+                <a href="#customers" class="menu-item">👥 Client Base</a>
+
+                <p class="menu-label" style="margin-top: 20px;">SYSTEM</p>
+                <a href="#analytics" class="menu-item">📈 Deep Analytics</a>
+                <a href="#marketing" class="menu-item">🎯 Marketing Tools</a>
+                <a href="#settings" class="menu-item">⚙️ Settings</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="admin-profile">
+                    <div class="avatar">PS</div>
+                    <div class="admin-info">
+                        <h4>Pratham Singh</h4>
+                        <p>Super Admin</p>
+                    </div>
+                </div>
+                <button onclick="window.secureLogout()" class="btn-logout">⏏️ Disconnect</button>
+            </div>
+        </aside>
+
+        <main class="workspace">
+            
+            <header class="topbar">
+                <div class="breadcrumb">
+                    <span style="color: var(--text-muted);">Console</span> / <strong id="currentPath">Inventory Hub</strong>
+                </div>
+                <div class="topbar-actions">
+                    <div class="search-module">
+                        <input type="text" id="adminGlobalSearch" class="glass-input search-small" placeholder="Search orders, clients, or assets...">
+                    </div>
+                    <button class="icon-btn">🔔<span class="notification-dot"></span></button>
+                    <a href="index.html" target="_blank" class="btn btn-outline" style="font-size: 0.8rem; padding: 8px 15px;">View Live Store ↗</a>
+                </div>
+            </header>
+
+            <div class="content-scroll">
+                
+                <section class="analytics-banner grid-4">
+                    <div class="stat-card bento-box">
+                        <p class="stat-title">Total Gross Volume</p>
+                        <h3 class="stat-value accent-text">₹<span id="statRevenue">0</span></h3>
+                        <p class="stat-trend positive">↑ 12.5% vs last month</p>
+                    </div>
+                    <div class="stat-card bento-box">
+                        <p class="stat-title">Active Assets</p>
+                        <h3 class="stat-value" id="statProducts">0</h3>
+                        <p class="stat-trend">Live in store</p>
+                    </div>
+                    <div class="stat-card bento-box">
+                        <p class="stat-title">Pending Orders</p>
+                        <h3 class="stat-value">24</h3>
+                        <p class="stat-trend warning">Needs fulfillment</p>
+                    </div>
+                    <div class="stat-card bento-box">
+                        <p class="stat-title">Out of Stock</p>
+                        <h3 class="stat-value danger-text" id="statOOS">0</h3>
+                        <p class="stat-trend danger">Requires restock</p>
+                    </div>
+                </section>
+
+                <section class="operations-grid bento-grid" style="margin-top: 30px;">
+                    
+                    <div class="deployment-module bento-box">
+                        <div class="module-header">
+                            <h3>Deploy New Asset</h3>
+                            <span class="status-badge live">Cloud Ready</span>
+                        </div>
+                        
+                        <form id="uploadForm" class="complex-form">
+                            <div class="form-row">
+                                <div class="input-group full-width">
+                                    <label>Asset Nomenclature (Title)</label>
+                                    <input type="text" id="pName" class="glass-input" placeholder="e.g. Midnight Onyx Hoodie" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row split-2">
+                                <div class="input-group">
+                                    <label>Market Retail Price (MRP)</label>
+                                    <input type="number" id="pMrp" class="glass-input" placeholder="₹" required>
+                                </div>
+                                <div class="input-group">
+                                    <label>Target Selling Price</label>
+                                    <input type="number" id="pPrice" class="glass-input" placeholder="₹" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row split-2">
+                                <div class="input-group">
+                                    <label>Department / Category</label>
+                                    <select id="pCat" class="glass-input" required>
+                                        <option value="Men">Men's Edit</option>
+                                        <option value="Women">Women's Edit</option>
+                                        <option value="Accessories">Accessories</option>
+                                        <option value="Exclusive">Vault Exclusive</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label>Initial Stock Status</label>
+                                    <select id="pStock" class="glass-input">
+                                        <option value="In Stock">In Stock (Ready)</option>
+                                        <option value="Out of Stock">Out of Stock (Draft)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="input-group full-width">
+                                    <label>High-Res Imagery URL (Direct Link)</label>
+                                    <input type="url" id="pImageURL" class="glass-input" placeholder="e.g. https://i.postimg.cc/xyz/tshirt.jpg" required>
+                                    <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 5px;">
+                                        Upload your image securely to <a href="https://postimages.org/" target="_blank" style="color: var(--accent); text-decoration: none;">Postimages.org</a> and paste the 'Direct link' here.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <button type="submit" id="deployBtn" class="btn btn-full">EXECUTE DEPLOYMENT TO CLOUD</button>
+                        </form>
+                    </div>
+
+                    <div class="database-module bento-box">
+                        <div class="module-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                            <h3>Live Inventory Matrix</h3>
+                            <button onclick="fetchInventory()" class="btn btn-outline" style="padding: 5px 10px; font-size: 0.8rem;">🔄 Sync</button>
+                        </div>
+                        
+                        <div class="table-filters" style="display: flex; gap: 10px; margin-bottom: 15px;">
+                            <button class="filter-btn active">All Assets</button>
+                            <button class="filter-btn">In Stock</button>
+                            <button class="filter-btn">Depleted</button>
+                        </div>
+
+                        <div id="inventoryList" class="data-table-container">
+                            <div class="loader-container" style="text-align: center; padding: 40px 0;">
+                                <div class="loader"></div>
+                                <p style="color: var(--text-muted); margin-top: 15px;">Establishing secure connection...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <div id="toast-container" aria-live="polite"></div>
+
+    <script type="module" src="admin.js"></script>
+</body>
+</html>
